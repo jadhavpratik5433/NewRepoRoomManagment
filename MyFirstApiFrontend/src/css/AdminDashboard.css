@@ -1,0 +1,655 @@
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #334155;
+}
+
+/* ========================================
+   ADMIN DASHBOARD - FULL SCREEN
+======================================== */
+
+.admin-dashboard {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    color: #334155;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    padding: 25px 16px;
+    background: #3984c9;
+    color: #ffffff;
+}
+
+.admin-sidebar-brand {
+    padding: 0 12px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.admin-sidebar-brand h2 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.admin-sidebar-brand p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.sidebar-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 13px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #e2e8f0;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-button span {
+    font-size: 19px;
+}
+
+.sidebar-button:hover,
+.sidebar-button.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Sidebar Logout */
+
+.admin-logout-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-logout-button:hover {
+    background: #b91c1c;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.admin-main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 30px;
+    background: #f4f7fb;
+}
+
+/* ========================================
+   TOP HEADER
+======================================== */
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-topbar h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.admin-topbar p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Admin Profile */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+/* ========================================
+   CONTENT SECTIONS
+======================================== */
+
+.admin-content-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.admin-section-heading h2 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.admin-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.admin-primary-button,
+.admin-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-primary-button {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.admin-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.admin-secondary-button {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.admin-secondary-button:hover {
+    background: #f1f5f9;
+}
+
+.admin-primary-button:disabled,
+.admin-secondary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   SUMMARY CARD
+======================================== */
+
+.employee-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    width: 240px;
+    max-width: 100%;
+    padding: 22px;
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.employee-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dbeafe;
+    font-size: 25px;
+}
+
+.employee-summary-card p {
+    margin: 0 0 6px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.employee-summary-card h3 {
+    margin: 0;
+    color: #172554;
+    font-size: 27px;
+}
+
+/* ========================================
+   TABLE CARD
+======================================== */
+
+.employee-table-card {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.employee-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-table-heading h3 {
+    margin: 0;
+    color: #172554;
+    font-size: 18px;
+}
+
+/* Table Wrapper */
+
+.employee-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table */
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.employee-table thead {
+    background: #f8fafc;
+}
+
+.employee-table th,
+.employee-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.employee-table th {
+    color: #475569;
+    font-weight: 700;
+}
+
+.employee-table td {
+    color: #334155;
+}
+
+.employee-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.employee-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   TABLE ACTION BUTTONS
+======================================== */
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.employee-edit-button,
+.employee-delete-button {
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.employee-edit-button {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.employee-edit-button:hover {
+    background: #dbeafe;
+}
+
+.employee-delete-button {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.employee-delete-button:hover {
+    background: #fee2e2;
+}
+
+/* Loading / Empty Message */
+
+.employee-status {
+    padding: 28px 20px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ========================================
+   ADD / EDIT FORM
+======================================== */
+
+.employee-form-card {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.employee-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.employee-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.employee-form-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.employee-form-field input,
+.employee-form-field select,
+.employee-form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.employee-form-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.employee-form-field input:focus,
+.employee-form-field select:focus,
+.employee-form-field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.employee-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   ALERT MESSAGES
+======================================== */
+
+.admin-alert {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.admin-alert-error {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.admin-alert-success {
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+/* ========================================
+   RESPONSIVE: TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .admin-main-content {
+        padding: 22px;
+    }
+
+    .admin-topbar h1 {
+        font-size: 24px;
+    }
+
+    .employee-table th,
+    .employee-table td {
+        padding: 12px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE: MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+    .admin-dashboard {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .admin-sidebar-brand {
+        padding-bottom: 15px;
+    }
+
+    .admin-sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .sidebar-button {
+        justify-content: center;
+        width: auto;
+        flex: 1 1 auto;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .admin-logout-button {
+        margin-top: 15px;
+    }
+
+    .admin-main-content {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .admin-topbar h1 {
+        font-size: 23px;
+    }
+
+    .admin-profile {
+        font-size: 12px;
+    }
+
+    .admin-profile-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .employee-summary-card {
+        width: 100%;
+    }
+
+    .employee-table-heading {
+        padding: 16px;
+    }
+
+    .employee-table th,
+    .employee-table td {
+        padding: 12px;
+    }
+
+    .employee-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-form-card {
+        padding: 20px;
+    }
+
+    .employee-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ========================================
+   RESPONSIVE: SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+    .admin-main-content {
+        padding: 12px;
+    }
+
+    .admin-topbar h1 {
+        font-size: 21px;
+    }
+
+    .admin-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .employee-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-primary-button,
+    .admin-secondary-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,302 @@
+
+/* Course Management Page */
+.course-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px;
+    box-sizing: border-box;
+    background: #f4f6f9;
+    color: #263238;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+.course-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.course-header h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 600;
+    color: #263548;
+}
+
+/* Common Buttons */
+.course-add-btn,
+.course-save-btn,
+.course-cancel-btn,
+.course-edit-btn,
+.course-delete-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+/* Add Course Button */
+.course-add-btn {
+    background: #1684c4;
+    color: white;
+    white-space: nowrap;
+}
+
+.course-add-btn:hover {
+    background: #086da9;
+    transform: translateY(-1px);
+}
+
+/* Course Form */
+.course-form {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 25px;
+    margin-bottom: 28px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.07);
+}
+
+.course-form h3,
+.course-table-container h3 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #263548;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* Form Labels */
+.course-form label {
+    display: block;
+    margin: 16px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #475569;
+}
+
+/* Form Inputs */
+.course-form input,
+.course-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+    color: #334155;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.course-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.course-form input:focus,
+.course-form textarea:focus {
+    outline: none;
+    border-color: #1684c4;
+    box-shadow: 0 0 0 3px rgba(22, 132, 196, 0.12);
+}
+
+/* Form Buttons */
+.course-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.course-save-btn {
+    background: #1976d2;
+    color: white;
+}
+
+.course-save-btn:hover {
+    background: #125ca1;
+}
+
+.course-cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.course-cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+/* Course List Card */
+.course-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    padding: 22px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.06);
+}
+
+/* Course Table */
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    background: white;
+}
+
+.course-table th,
+.course-table td {
+    padding: 16px 13px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.course-table th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.course-table tbody tr {
+    transition: background 0.2s;
+}
+
+.course-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.course-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Course Image */
+.course-image {
+    display: block;
+    width: 65px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+/* Action Buttons */
+.course-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.course-edit-btn {
+    background: #e9a23b;
+    color: #ffffff;
+}
+
+.course-edit-btn:hover {
+    background: #cf851d;
+}
+
+.course-delete-btn {
+    background: #c9253a;
+    color: #ffffff;
+}
+
+.course-delete-btn:hover {
+    background: #a91d30;
+}
+
+/* Success and Error Messages */
+.course-success,
+.course-error {
+    padding: 13px 15px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.course-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.course-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Empty Course List */
+.course-empty {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .course-page {
+        padding: 16px;
+    }
+
+    .course-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-header h2 {
+        font-size: 22px;
+    }
+
+    .course-form {
+        padding: 18px;
+    }
+
+    .course-table-container {
+        padding: 12px;
+    }
+
+    .course-table th,
+    .course-table td {
+        padding: 12px 10px;
+    }
+
+    .course-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .course-page {
+        padding: 12px;
+    }
+
+    .course-add-btn {
+        width: 100%;
+    }
+
+    .course-form {
+        padding: 14px;
+    }
+
+    .course-table-container h3 {
+        font-size: 17px;
+    }
+}

@@ -1,136 +1,117 @@
-import React, { useState } from "react";
-import { getSalaryByEmployeeId } from "../services/salaryService";
+import React, { useEffect, useState } from "react";
+import { getMyPayments } from "../services/salaryService";
 
 const Salary = () => {
-    const [employeeId, setEmployeeId] = useState("");
     const [salaryDetails, setSalaryDetails] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
 
-    const handleGetSalary = async () => {
-        if (!employeeId.trim()) {
-            setError("Please enter Employee ID");
-            return;
-        }
+    useEffect(() => {
+        const fetchPaymentHistory = async () => {
+            try {
+                setLoading(true);
+                setError("");
 
-        try {
-            setLoading(true);
-            setError("");
-            setSalaryDetails([]);
+                const response = await getMyPayments();
 
-            const response = await getSalaryByEmployeeId(employeeId);
+                if (response.status && response.data) {
+                    setSalaryDetails(response.data);
+                } else {
+                    setSalaryDetails([]);
+                    setError(
+                        response.message || "Payment History Not Found"
+                    );
+                }
+            } catch (err) {
+                console.error("Payment History Error:", err);
 
-            if (response.status && response.data) {
-                setSalaryDetails(response.data);
-            } else {
-                setError(response.message || "Salary Details Not Found");
+                setSalaryDetails([]);
+
+                setError(
+                    err.response?.data?.message ||
+                    "Unable to load Payment History"
+                );
+            } finally {
+                setLoading(false);
             }
-        } catch (error) {
-            console.error(error);
+        };
 
-            if (error.response?.data?.message) {
-                setError(error.response.data.message);
-            } else {
-                setError("Salary Details Not Found");
-            }
-        } finally {
-            setLoading(false);
-        }
-    };
+        fetchPaymentHistory();
+    }, []);
 
     return (
         <div style={{ padding: "30px" }}>
-            <h2>Salary Details</h2>
+            <h2>My Payment History</h2>
 
-            <div style={{ marginBottom: "20px" }}>
-                <label>
-                    <strong>Employee ID</strong>
-                </label>
-
-                <br />
-
-                <input
-                    type="text"
-                    value={employeeId}
-                    onChange={(e) => setEmployeeId(e.target.value)}
-                    placeholder="Enter Employee ID"
-                    style={{
-                        width: "350px",
-                        padding: "10px",
-                        marginTop: "8px"
-                    }}
-                />
-
-                <br />
-
-                <button
-                    onClick={handleGetSalary}
-                    disabled={loading}
-                    style={{
-                        marginTop: "10px",
-                        padding: "10px 20px"
-                    }}
-                >
-                    {loading ? "Loading..." : "Get Salary"}
-                </button>
-            </div>
+            {loading && <p>Loading Payment History...</p>}
 
             {error && (
-                <p style={{ color: "red" }}>
-                    {error}
-                </p>
+                <p style={{ color: "red" }}>{error}</p>
             )}
 
-            {salaryDetails.length > 0 && (
-                <div>
-                    <h3>Salary Details</h3>
+            {!loading && !error && salaryDetails.length === 0 && (
+                <p>No Payment History Available.</p>
+            )}
 
-                    {salaryDetails.map((salary, index) => (
-                        <div
-                            key={index}
-                            style={{
-                                border: "1px solid #ccc",
-                                padding: "20px",
-                                marginBottom: "15px",
-                                width: "500px"
-                            }}
-                        >
-                            <p>
-                                <strong>Employee ID:</strong>{" "}
-                                {salary.employeeId}
-                            </p>
+            {!loading && salaryDetails.length > 0 && (
+                <div style={{ overflowX: "auto" }}>
+                    <table style={{
+                        width: "100%",
+                        borderCollapse: "collapse",
+                        marginTop: "20px"
+                    }}>
+                        <thead>
+                            <tr>
+                                <th style={cellStyle}>Payment Month</th>
+                                <th style={cellStyle}>Payment Date</th>
+                                <th style={cellStyle}>Amount</th>
+                                <th style={cellStyle}>Status</th>
+                                <th style={cellStyle}>Remarks</th>
+                            </tr>
+                        </thead>
 
-                            <p>
-                                <strong>Salary Month:</strong>{" "}
-                                {new Date(
-                                    salary.salaryMonth
-                                ).toLocaleDateString()}
-                            </p>
+                        <tbody>
+                            {salaryDetails.map((salary, index) => (
+                                <tr key={index}>
+                                    <td style={cellStyle}>
+                                        {salary.salaryMonth
+                                            ? new Date(salary.salaryMonth)
+                                                .toLocaleDateString()
+                                            : "-"}
+                                    </td>
 
-                            <p>
-                                <strong>Salary Date:</strong>{" "}
-                                {salary.salaryDate
-                                    ? new Date(
-                                          salary.salaryDate
-                                      ).toLocaleDateString()
-                                    : "-"}
-                            </p>
+                                    <td style={cellStyle}>
+                                        {salary.salaryDate
+                                            ? new Date(salary.salaryDate)
+                                                .toLocaleDateString()
+                                            : "-"}
+                                    </td>
 
-                            <p>
-                                <strong>Payment Status:</strong>{" "}
-                                {salary.paymentStatus}
-                            </p>
+                                    <td style={cellStyle}>
+                                        ₹{salary.amount}
+                                    </td>
 
-                            <p>
-                                <strong>Remarks:</strong>{" "}
-                                {salary.remarks || "-"}
-                            </p>
-                        </div>
-                    ))}
+                                    <td style={cellStyle}>
+                                        {salary.paymentStatus}
+                                    </td>
+
+                                    <td style={cellStyle}>
+                                        {salary.remarks || "-"}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
         </div>
     );
+};
+
+const cellStyle = {
+    border: "1px solid #ddd",
+    padding: "12px",
+    textAlign: "left"
 };
 
 export default Salary;
